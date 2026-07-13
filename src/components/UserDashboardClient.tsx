@@ -78,7 +78,7 @@ export default function UserDashboardClient({ initialUser, initialLeads, initial
         </div>
 
         {/* Balance Card */}
-        <div className="glass" style={{ padding: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="glass" style={{ padding: '1.5rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <div style={{ background: 'rgba(16, 185, 129, 0.1)', color: 'var(--success)', padding: '1rem', borderRadius: '12px' }}>
               <DollarSign size={32} />
@@ -88,7 +88,7 @@ export default function UserDashboardClient({ initialUser, initialLeads, initial
               <h3 style={{ fontSize: '1.8rem' }}>R$ {Number(user.balance).toFixed(2)}</h3>
             </div>
           </div>
-          <button onClick={requestWithdrawal} className="btn btn-outline" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>
+          <button onClick={requestWithdrawal} className="btn btn-outline" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem', width: 'max-content' }}>
             Solicitar Saque
           </button>
         </div>
