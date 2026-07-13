@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap');
+
 :root {
   --bg-dark: #000000;
   --bg-panel: rgba(10, 10, 10, 0.5);
@@ -26,22 +28,36 @@
   padding: 0;
 }
 
-@keyframes gradientBG {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+@keyframes slowPan {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
 }
 
 body {
-  font-family: 'Outfit', sans-serif;
-  background: linear-gradient(-45deg, #000000, #1a1a1a, #3f3f46, #000000);
-  background-size: 400% 400%;
-  animation: gradientBG 15s ease infinite;
+  font-family: 'Figtree', sans-serif;
   color: var(--text-main);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
+  background-color: #000;
+}
+
+/* Background Image Layer */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  animation: slowPan 30s ease-in-out infinite;
+  opacity: 0.6; /* Escurece a imagem levemente para os paineis ficarem visíveis */
 }
 
 /* Typography */
@@ -79,7 +95,7 @@ a {
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
   font-weight: 500;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Figtree', sans-serif;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   border: none;
