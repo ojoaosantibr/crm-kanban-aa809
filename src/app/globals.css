@@ -1,14 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
-
 :root {
   --bg-dark: #000000;
-  --bg-panel: rgba(20, 20, 20, 0.4);
-  --bg-card: rgba(35, 35, 35, 0.3);
-  --border-color: rgba(255, 255, 255, 0.12);
+  --bg-panel: rgba(10, 10, 10, 0.5);
+  --bg-card: rgba(20, 20, 20, 0.4);
+  --border-color: rgba(255, 255, 255, 0.15);
   
-  --primary: #f4f4f5;
-  --primary-hover: #e4e4e7;
-  --secondary: #71717a;
+  --primary: #e4e4e7;
+  --primary-hover: #ffffff;
+  --secondary: #a1a1aa;
   
   --text-main: #ffffff;
   --text-muted: #a1a1aa;
@@ -17,9 +15,9 @@
   --warning: #f59e0b;
   --danger: #ef4444;
 
-  --glass-bg: rgba(40, 40, 40, 0.25);
-  --glass-border: rgba(255, 255, 255, 0.15);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+  --glass-bg: rgba(30, 30, 30, 0.3);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
 }
 
 * {
@@ -28,9 +26,17 @@
   padding: 0;
 }
 
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 body {
   font-family: 'Outfit', sans-serif;
-  background: linear-gradient(135deg, #27272a 0%, #000000 100%);
+  background: linear-gradient(-45deg, #000000, #1a1a1a, #3f3f46, #000000);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
   color: var(--text-main);
   min-height: 100vh;
   display: flex;
@@ -52,11 +58,17 @@ a {
 /* Utilities */
 .glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.8);
 }
 
 .btn {
@@ -69,22 +81,46 @@ a {
   font-weight: 500;
   font-family: 'Outfit', sans-serif;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   border: none;
   font-size: 0.95rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button Glow Effect */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn:active::after {
+  width: 300px;
+  height: 300px;
+  opacity: 0;
+  transition: 0s;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #3f3f46 0%, #18181b 100%);
+  background: linear-gradient(135deg, #52525b 0%, #18181b 100%);
   color: white;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(135deg, #52525b 0%, #27272a 100%);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  transform: scale(1.05) translateY(-2px);
+  background: linear-gradient(135deg, #71717a 0%, #27272a 100%);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+  border-color: rgba(255,255,255,0.5);
 }
 
 .btn-outline {
@@ -94,23 +130,27 @@ a {
 }
 
 .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+  border-color: rgba(255,255,255,0.4);
 }
 
 .input-field {
   width: 100%;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.4);
   border: 1px solid var(--border-color);
   padding: 0.75rem 1rem;
   border-radius: 8px;
   color: var(--text-main);
   font-family: inherit;
-  transition: border-color 0.2s ease;
+  transition: all 0.3s ease;
   outline: none;
 }
 
 .input-field:focus {
-  border-color: var(--primary);
+  border-color: #ffffff;
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
 }
 
 /* Streak Fire Animation */
@@ -143,6 +183,7 @@ a {
   border-right: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
+  backdrop-filter: blur(20px);
 }
 
 .main-content {
