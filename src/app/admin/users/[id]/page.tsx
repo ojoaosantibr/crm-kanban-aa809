@@ -4,8 +4,9 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
-export default async function AdminUserStatsPage({ params }: { params: { id: string } }) {
-  const userId = parseInt(params.id);
+export default async function AdminUserStatsPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const userId = parseInt(id);
   
   if (isNaN(userId)) {
     redirect('/admin');
